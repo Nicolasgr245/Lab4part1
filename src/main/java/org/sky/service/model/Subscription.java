@@ -10,6 +10,8 @@ import org.sky.service.exception.PromoCodeExpiredException;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.ArrayList;
+import java.util.List;
 
 @Getter
 @ToString
@@ -52,6 +54,20 @@ public abstract class Subscription {
 
     public List<PromoCode> getAppliedPromos() {
         return new ArrayList<>(appliedPromos);
+    }
+
+    private final List<Option> options = new ArrayList<>();
+
+    public void addOption(Option option) {
+        if (option == null) {
+            throw new IllegalArgumentException("Option cannot be null");
+        }
+
+        options.add(option);
+    }
+
+    public List<Option> getOptions() {
+        return options;
     }
 
     public abstract double calculateBillingPrice()

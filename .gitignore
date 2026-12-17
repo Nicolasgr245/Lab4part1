@@ -1,6 +1,4 @@
-
 target/
+data/
 .idea/
-out/
 *.iml
-*.class
